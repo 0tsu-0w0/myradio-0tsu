@@ -14,7 +14,7 @@ CUT=$("$PYTHON" -c "import datetime; print((datetime.date.today() - datetime.tim
 REMOTE=$(git remote get-url origin)
 NAME=$(git config user.name || echo myradio); EMAIL=$(git config user.email || echo myradio@users.noreply.github.com)
 
-TMP=$(mktemp -d); trap 'rm -rf "$TMP"' EXIT
+TMP=$(mktemp -d); OLD=$(mktemp -d); trap 'rm -rf "$TMP" "$OLD"' EXIT
 git archive HEAD | tar -x -C "$TMP"              # what main has (committed)
 mkdir -p "$TMP/$DIR"
 n=0
@@ -23,6 +23,17 @@ for f in "$DIR"/*; do                            # audio files named <YYYY-MM-DD
   d=$(basename "$f"); d=${d:0:10}
   if [[ ! "$d" < "$CUT" ]]; then cp "$f" "$TMP/$DIR/"; n=$((n + 1)); fi
 done
+# 前回公開した音声（gh-pages）のうち、ここにないものも直近の分は残す。
+# GitHub Actions のように、その日の音声しか手元にない所から公開しても、過去の回の音声が消えないように
+k=0
+if git fetch -q "$REMOTE" gh-pages 2>/dev/null; then
+  { git archive FETCH_HEAD -- "$DIR" 2>/dev/null | tar -x -C "$OLD"; } || true
+  for f in "$OLD/$DIR"/*; do
+    [ -e "$f" ] || continue
+    b=$(basename "$f"); d=${b:0:10}
+    if [[ ! -e "$TMP/$DIR/$b" && ! "$d" < "$CUT" ]]; then cp "$f" "$TMP/$DIR/"; n=$((n + 1)); k=$((k + 1)); fi
+  done
+fi
 # share cards (tools/share.py) when Pillow is there: SHARE_PYTHON picks the python, SHARE_FONT the font
 PY=${SHARE_PYTHON:-$PYTHON}
 if "$PY" -c "import PIL" 2>/dev/null; then "$PY" tools/share.py "$TMP" --all --front; else echo "share cards: skipped (no Pillow)"; fi
@@ -32,4 +43,4 @@ git init -q -b gh-pages
 git add -A -f                                     # the audio too (the copied .gitignore keeps it off main only)
 git -c user.name="$NAME" -c user.email="$EMAIL" commit -q -m "publish $(date +%F)"
 git push -q -f "$REMOTE" gh-pages
-echo "published gh-pages: $(git ls-files | wc -l | tr -d ' ') files, $n audio (since $CUT)"
+echo "published gh-pages: $(git ls-files | wc -l | tr -d ' ') files, $n audio (since $CUT; $k kept from the last publish)"

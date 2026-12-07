@@ -1,0 +1,20 @@
+{
+ "note": "tools/auto_episode.py が読むニュースの元。genre は台本で分野の偏りを避けるのに使う。入れ替え・追加は自由（RSS 2.0 / Atom / RSS 1.0 に対応）",
+ "hours": 24,
+ "per_feed": 12,
+ "feeds": [
+  {"name": "朝日新聞", "genre": "総合・国内", "url": "https://www.asahi.com/rss/asahi/newsheadlines.rdf"},
+  {"name": "毎日新聞", "genre": "総合・国内", "url": "https://mainichi.jp/rss/etc/mainichi-flash.rss"},
+  {"name": "ITmedia NEWS", "genre": "IT・AI", "url": "https://rss.itmedia.co.jp/rss/2.0/news_bursts.xml"},
+  {"name": "ITmedia AI+", "genre": "IT・AI", "url": "https://rss.itmedia.co.jp/rss/2.0/aiplus.xml"},
+  {"name": "Publickey", "genre": "IT・AI", "url": "https://www.publickey1.jp/atom.xml"},
+  {"name": "GIGAZINE", "genre": "IT・AI", "url": "https://gigazine.net/news/rss_2.0/"},
+  {"name": "サイエンスポータル", "genre": "科学・研究", "url": "https://scienceportal.jst.go.jp/feed/"},
+  {"name": "sorae", "genre": "科学・研究", "url": "https://sorae.info/feed"},
+  {"name": "4Gamer.net", "genre": "ゲーム・エンタメ", "url": "https://www.4gamer.net/rss/index.xml"},
+  {"name": "GAME Watch", "genre": "ゲーム・エンタメ", "url": "https://game.watch.impress.co.jp/data/rss/1.0/gmw/feed.rdf"},
+  {"name": "AUTOMATON", "genre": "ゲーム・エンタメ", "url": "https://automaton-media.com/feed/"},
+  {"name": "コミックナタリー", "genre": "ゲーム・エンタメ", "url": "https://natalie.mu/comic/feed/news"},
+  {"name": "音楽ナタリー", "genre": "ゲーム・エンタメ", "url": "https://natalie.mu/music/feed/news"}
+ ]
+}

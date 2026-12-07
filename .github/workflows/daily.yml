@@ -1,0 +1,86 @@
+# 毎朝の放送：ニュースを集める → Claude が台本を書く → VOICEVOX で声を作る → main に台本を入れる → gh-pages に公開
+# 8:30（日本時間）に始めて、9 時ごろに放送が出る（GitHub の定時実行は数分〜数十分遅れることがある）。
+# 途中で止まったらその日は放送せず、Actions の失敗として GitHub から通知が来る。
+# 要るもの：リポジトリの Secrets に ANTHROPIC_API_KEY
+name: daily broadcast
+
+on:
+  schedule:
+    - cron: "30 23 * * *"   # UTC 23:30 = 日本時間 8:30
+  workflow_dispatch:
+    inputs:
+      force:
+        description: "その日の台本がもうあっても作り直す"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: daily-broadcast
+  cancel-in-progress: false
+
+jobs:
+  broadcast:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      TZ: Asia/Tokyo
+    services:
+      voicevox:
+        image: voicevox/voicevox_engine:cpu-0.26.0
+        ports:
+          - 50021:50021
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: 道具を入れる
+        run: |
+          pip install "anthropic>=2.17,<3" lameenc pillow
+          sudo apt-get install -y -qq fonts-noto-cjk > /dev/null
+
+      - name: 放送日
+        id: day
+        run: echo "date=$(date +%F)" >> "$GITHUB_OUTPUT"
+
+      - name: ニュースを集めて台本を書く
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: python tools/auto_episode.py --date "${{ steps.day.outputs.date }}" ${{ inputs.force && '--force' || '' }}
+
+      - name: VOICEVOX の起動を待つ
+        run: |
+          for i in $(seq 1 60); do curl -sf http://127.0.0.1:50021/version && exit 0; sleep 3; done
+          echo "VOICEVOX が起動しませんでした" >&2; exit 1
+
+      - name: 声とタイミングを作る
+        run: python tools/voice.py "episodes/${{ steps.day.outputs.date }}-ja.json"
+
+      - name: 台本を main に入れる
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add episodes/ episodes.json
+          git diff --cached --quiet || git commit -q -m "${{ steps.day.outputs.date }}: $(python -c "import json;print(json.load(open('episodes/${{ steps.day.outputs.date }}-ja.json',encoding='utf-8'))['title'])")"
+          git push -q origin HEAD:main
+
+      - name: 公開する
+        env:
+          SHARE_FONT: /usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc
+        run: |
+          # publish.sh は一時フォルダの別リポジトリから push するので、checkout の認証をそこでも使えるようにする
+          git config --global http.https://github.com/.extraheader "$(git config --local --get http.https://github.com/.extraheader)"
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          bash tools/publish.sh
+
+      - name: GitHub Pages を作り直す
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/${{ github.repository }}/pages/builds" --silent || echo "Pages の再ビルド依頼に失敗（push で自動的に作り直されるはず）"
