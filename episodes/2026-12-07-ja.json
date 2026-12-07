@@ -1,0 +1,167 @@
+{
+ "format": "monoradio/news-1",
+ "date": "2026-12-07",
+ "lang": "ja",
+ "title": "乙ラジオ、開局しました",
+ "opening": [
+  {
+   "say": "おはようございます、乙ラジオです。十二月七日、月曜日。きょうが、はじめての放送です。",
+   "show": "おはようございます、乙ラジオです。12月7日、月曜日。きょうが、はじめての放送です。"
+  },
+  {
+   "say": "きょうは開局のごあいさつとして、この番組のことを少しだけお話しします。",
+   "show": "きょうは開局のごあいさつとして、この番組のことを少しだけお話しします。"
+  }
+ ],
+ "news": [
+  {
+   "label": "乙ラジオ、開局",
+   "points": [
+    "毎朝9時に放送",
+    "声はVOICEVOXの春日部つむぎ"
+   ],
+   "url": "https://github.com/0tsu-0w0/myradio-0tsu",
+   "lines": [
+    {
+     "say": "乙ラジオは、毎朝九時に、気になるニュースを九十秒ほどでお届けする番組です。",
+     "show": "乙ラジオは、毎朝9時に、気になるニュースを90秒ほどでお届けする番組です。"
+    },
+    {
+     "say": "声は、ボイスボックスの、春日部つむぎです。",
+     "show": "声は、VOICEVOXの、春日部つむぎです。"
+    }
+   ],
+   "details": [
+    "日本時間の朝9時ごろに、新しい回が出ます。",
+    "台本の文を、VOICEVOX の春日部つむぎで読み上げています。"
+   ],
+   "link": {
+    "url": "https://github.com/0tsu-0w0/myradio-0tsu",
+    "title": "0tsu-0w0/myradio-0tsu",
+    "site": "GitHub",
+    "description": "乙ラジオ：毎朝、気になるニュースを 90 秒で。",
+    "image": "https://opengraph.githubassets.com/1/0tsu-0w0/myradio-0tsu",
+    "icon": "https://github.githubassets.com/favicons/favicon.png"
+   }
+  },
+  {
+   "label": "番組のしくみ",
+   "points": [
+    "GitHubのリポジトリひとつで放送",
+    "台本はいつでも文字で読める"
+   ],
+   "url": "https://github.com/monoradio102/myradio",
+   "lines": [
+    {
+     "say": "この放送は、マイラジオという仕組みを使って、ギットハブのリポジトリひとつで動いています。",
+     "show": "この放送は、myradioという仕組みを使って、GitHubのリポジトリひとつで動いています。"
+    },
+    {
+     "say": "台本はいつでも文字で読めるので、聞き逃したところは、台本で確かめてください。",
+     "show": "台本はいつでも文字で読めるので、聞き逃したところは、台本で確かめてください。"
+    }
+   ],
+   "details": [
+    "台本と声を置いて公開すると、そのまま番組になります。サーバーはいりません。",
+    "画面の「台本を読む」から、全文を読めます。"
+   ],
+   "link": {
+    "url": "https://github.com/monoradio102/myradio",
+    "title": "monoradio102/myradio",
+    "site": "GitHub",
+    "description": "キャラクターが毎朝ニュースを読む「放送局」を、GitHub のリポジトリ 1 つで開けます。",
+    "image": "https://opengraph.githubassets.com/1/monoradio102/myradio",
+    "icon": "https://github.githubassets.com/favicons/favicon.png"
+   }
+  }
+ ],
+ "closing": [
+  {
+   "say": "これから、気になるニュースを、短くわかりやすくお届けしていきます。",
+   "show": "これから、気になるニュースを、短くわかりやすくお届けしていきます。"
+  },
+  {
+   "say": "それではまた、乙ラジオでお会いしましょう。",
+   "show": "それではまた、乙ラジオでお会いしましょう。"
+  }
+ ],
+ "highlight": 0,
+ "seconds": 47.81,
+ "lines_timed": [
+  {
+   "start": 0.6,
+   "end": 8.141,
+   "show": "おはようございます、乙ラジオです。12月7日、月曜日。きょうが、はじめての放送です。",
+   "part": 0
+  },
+  {
+   "start": 8.391,
+   "end": 13.245,
+   "show": "きょうは開局のごあいさつとして、この番組のことを少しだけお話しします。",
+   "part": 0
+  },
+  {
+   "start": 14.295,
+   "end": 20.183,
+   "show": "乙ラジオは、毎朝9時に、気になるニュースを90秒ほどでお届けする番組です。",
+   "part": 1
+  },
+  {
+   "start": 20.433,
+   "end": 23.942,
+   "show": "声は、VOICEVOXの、春日部つむぎです。",
+   "part": 1
+  },
+  {
+   "start": 24.992,
+   "end": 31.157,
+   "show": "この放送は、myradioという仕組みを使って、GitHubのリポジトリひとつで動いています。",
+   "part": 2
+  },
+  {
+   "start": 31.407,
+   "end": 36.986,
+   "show": "台本はいつでも文字で読めるので、聞き逃したところは、台本で確かめてください。",
+   "part": 2
+  },
+  {
+   "start": 38.036,
+   "end": 42.719,
+   "show": "これから、気になるニュースを、短くわかりやすくお届けしていきます。",
+   "part": 3
+  },
+  {
+   "start": 42.969,
+   "end": 45.763,
+   "show": "それではまた、乙ラジオでお会いしましょう。",
+   "part": 3
+  }
+ ],
+ "segments": [
+  {
+   "kind": "opening",
+   "index": null,
+   "start": 0.6,
+   "end": 14.295
+  },
+  {
+   "kind": "news",
+   "index": 0,
+   "start": 14.295,
+   "end": 24.992
+  },
+  {
+   "kind": "news",
+   "index": 1,
+   "start": 24.992,
+   "end": 38.036
+  },
+  {
+   "kind": "closing",
+   "index": null,
+   "start": 38.036,
+   "end": 47.813
+  }
+ ],
+ "made_at": "2026-12-07T12:22:56"
+}
