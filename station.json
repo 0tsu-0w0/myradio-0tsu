@@ -1,0 +1,44 @@
+{
+ "format": "myradio/station-1",
+ "name": "乙ラジオ",
+ "description": "毎朝、気になるニュースを 90 秒で。",
+ "tagline": "朝のニュース",
+ "logo": "logo.svg",
+ "url": "https://0tsu-0w0.github.io/myradio-0tsu/",
+ "repo": "https://github.com/0tsu-0w0/myradio-0tsu",
+ "language": "ja",
+ "languages": [
+  "ja"
+ ],
+ "schedule": {
+  "every": "day",
+  "time": "09:00",
+  "timezone": "Asia/Tokyo"
+ },
+ "episodes": "episodes.json",
+ "character": {
+  "pack": "character/character.json",
+  "thumbnail": "character/base.png",
+  "note": "AIで生成したキャラクターです"
+ },
+ "credits": [
+  "声：VOICEVOX:春日部つむぎ"
+ ],
+ "caster": "声：VOICEVOX:春日部つむぎ",
+ "audio": {
+  "dir": "audio",
+  "keep_days": 30
+ },
+ "weather": true,
+ "i18n": {
+  "en": {
+   "name": "Otsu Radio",
+   "tagline": "Morning news",
+   "description": "The news worth knowing, every morning in 90 seconds.",
+   "credits": [
+    "Voice: VOICEVOX:Kasukabe Tsumugi"
+   ],
+   "caster": "Voice: VOICEVOX:Kasukabe Tsumugi"
+  }
+ }
+}
